@@ -1,0 +1,39 @@
+{
+  "manifest_version": 3,
+  "name": "Decision Memory Capture",
+  "version": "1.0.0",
+  "description": "Capture decisions directly from Slack, GitHub, and web pages",
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "contextMenus",
+    "storage",
+    "tabs"
+  ],
+  "host_permissions": [
+    "https://slack.com/*",
+    "https://*.slack.com/*",
+    "https://github.com/*",
+    "http://localhost/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "Capture Decision",
+    "default_popup": "popup.html"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://slack.com/*",
+        "https://*.slack.com/*",
+        "https://github.com/*",
+        "http://*/*",
+        "https://*/*"
+      ],
+      "js": ["content.js"],
+      "run_at": "document_end"
+    }
+  ]
+}
